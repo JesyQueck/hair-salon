@@ -1,632 +1,159 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Madison Jaide Hair | Premium Hair Stylist & Color Specialist</title>
-    <meta name="description" content="Luxury hair transformations by Madison Jaide. Specializing in premium color and custom cuts for the modern, style-conscious client.">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    
-    <!-- Google Fonts -->
-    <!-- Preload Google Fonts -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"></noscript>
-    
-    <!-- Critical CSS -->
-    <style>
-        .preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.5s, visibility 0.5s;
-        }
-        .loader {
-            width: 50px;
-            height: 50px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid #c0a080;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Critical hero styles */
-        .hero {
-            position: relative;
-            height: 100vh;
-            min-height: 600px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            color: #fff;
-        }
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-        }
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            z-index: 1;
-        }
-        .hero .container {
-            position: relative;
-            z-index: 2;
-        }
-    </style>
-    
-    <!-- Preload CSS -->
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"></noscript>
-    
-    <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="/css/style.css"></noscript>
-    
-    <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"></noscript>
-    
-    <!-- Font Awesome CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1613">
+  <title>Madison Jaide Hair — Luxury Hair Design, Melbourne</title>
+  <meta name="description" content="Bespoke hair design in Melbourne by Madison Jaide. Discover dimensional colour, custom cuts, K.Revive rituals and bridal styling.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://jesyqueck.github.io/hair-salon/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Madison Jaide Hair — Luxury Hair Design">
+  <meta property="og:description" content="A considered approach to beautiful, wearable hair. Melbourne, Australia.">
+  <meta property="og:url" content="https://jesyqueck.github.io/hair-salon/">
+  <meta property="og:image" content="https://jesyqueck.github.io/hair-salon/profile.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Madison Jaide Hair — Luxury Hair Design">
+  <meta name="twitter:description" content="Bespoke hair design in Melbourne by Madison Jaide.">
+  <meta name="twitter:image" content="https://jesyqueck.github.io/hair-salon/profile.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org","@type":"HairSalon","name":"Madison Jaide Hair",
+    "url":"https://jesyqueck.github.io/hair-salon/","image":"https://jesyqueck.github.io/hair-salon/profile.webp",
+    "email":"hello@madisonjaide.com","priceRange":"$$$",
+    "address":{"@type":"PostalAddress","streetAddress":"Sparkford Road","addressLocality":"Craigieburn","addressRegion":"VIC","postalCode":"3064","addressCountry":"AU"},
+    "openingHoursSpecification":[
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"17:00"}],
+    "sameAs":["https://www.instagram.com/madisonjaidehair/","https://www.tiktok.com/@mads.jperry"]
+  }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script defer src="./main.js?v=5"></script>
 </head>
 <body>
-    <!-- Preloader -->
-    <div class="preloader">
-        <div class="loader"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-inner"><span class="preload-name">Madison Jaide</span><span class="preload-rule"></span><span class="preload-caption">HAIR · MELBOURNE</span></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"><span></span></div>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Madison Jaide Hair home"><span>Madison Jaide</span><small>HAIR · MELBOURNE</small></a>
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
+      <div class="nav-menu" id="site-menu">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li><li><a href="#portfolio">Our work</a></li><li><a href="#about">Madison</a></li><li><a href="#testimonials">Kind words</a></li>
+        </ul>
+        <div class="mobile-menu-foot"><a class="social-text" href="https://www.instagram.com/madisonjaidehair/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="social-text" href="https://www.tiktok.com/@mads.jperry" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="button button-gold menu-book-button" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book an appointment <span>↗</span></a></div>
+      </div>
+      <a class="button button-gold nav-book magnetic" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book appointment <span>↗</span></a>
     </div>
+  </nav>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="/">Madison Jaide Hair</a>
-            <button class="navbar-toggler d-lg-none" type="button" id="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbarNav">
-                <i class="fas fa-bars"></i>
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="mobile-menu-overlay"></div>
-            <div class="navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-lg-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#services">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#portfolio">Portfolio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#testimonials">Testimonials</a>
-                    </li>
-                    <li class="nav-item d-none d-lg-block">
-                        <a href="#booking" class="btn btn-primary ms-lg-3">Book Now</a>
-                    </li>
-                    <li class="nav-item d-lg-none mt-3">
-                        <a href="#booking" class="btn btn-primary w-100">Book Appointment</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section with Video Background -->
-    <header class="hero">
-        <video autoplay muted loop playsinline class="hero-video">
-            <source src="bgrimg.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        <div class="hero-overlay"></div>
-        <div class="container">
-            <div class="hero-content" data-aos="fade-up">
-                <h1>Luxury Hair Design <br>for the Modern Individual</h1>
-                <p class="lead">Experience the perfect blend of creativity and precision with our bespoke hair services.</p>
-                <div class="hero-buttons">
-                    <a href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" class="btn btn-primary me-3" target="_blank" rel="noopener noreferrer">Book Now</a>
-                    <a href="#services" class="btn btn-outline-light hero-services-btn">Our Services</a>
-                </div>
-            </div>
-        </div>
+  <main id="main">
+    <header class="hero" id="top">
+      <video class="hero-video" muted loop playsinline preload="none" poster="profile.webp" aria-hidden="true"><source src="bgrimg.mp4" type="video/mp4"></video>
+      <div class="hero-shade"></div><div class="hero-grain"></div>
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> MELBOURNE · AUSTRALIA</p>
+        <h1><span>Luxury Hair Design</span><br><span>for the <em>Modern</em></span><br><span>Individual.</span></h1>
+        <p class="hero-copy">Experience the perfect blend of creativity and precision with our bespoke hair services.</p>
+        <div class="hero-actions"><a class="button button-gold button-shimmer magnetic" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book your visit <span>↗</span></a><a class="text-link light-link" href="#services">Explore services <span>↘</span></a></div>
+      </div>
+      <div class="hero-bottom"><div class="hero-location"><span class="pulse"></span><div><b>Now booking</b><span>Melbourne, Australia</span></div></div><p class="hero-hours">TUES – SAT <span>·</span> BY APPOINTMENT</p><div class="seal" aria-label="Premium colour, custom cuts, bridal styling"><svg viewBox="0 0 120 120"><defs><path id="seal-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><text><textPath href="#seal-circle">PREMIUM COLOUR · CUSTOM CUTS · BRIDAL · </textPath></text><circle cx="60" cy="60" r="3"/></svg><span>MJ</span></div></div>
+      <a class="scroll-cue" href="#services"><span>SCROLL TO DISCOVER</span><i></i></a>
     </header>
 
-    <!-- Services Section -->
-    <section id="services" class="py-5">
-        <div class="container">
-            <div class="section-header text-center mb-5">
-                <h2>Signature Services</h2>
-                <p class="text-muted">Luxury hair experiences designed around your unique beauty</p>
-            </div>
+    <section class="intro section-pad"><div class="intro-inner"><span class="eyebrow">THE MADISON JAIDE EXPERIENCE</span><p class="intro-statement">Hair that feels like <em>you</em>—<br>only more <em>yourself.</em></p><span class="intro-rule"></span><p class="intro-note">Thoughtful colour. Beautiful shape.<br>Confidence that follows you out the door.</p></div><div class="orb orb-one"></div></section>
 
-            <!-- Haircut Packages -->
-            <div class="service-category mb-5" data-aos="fade-up">
-                <div class="service-category-header">
-                    <h3>Haircut Packages</h3>
-                    <p>Precision cutting designed around your lifestyle, hair texture, and desired finish.</p>
-                </div>
-                <div class="row g-4 mt-3">
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Signature Cut & Finish</h4>
-                            <p>A complete restyle with personalized attention to detail.</p>
-                            <span class="price">$180+</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Restyle / Transformation</h4>
-                            <p>Dramatic change with expert consultation.</p>
-                            <span class="price">$220+</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Maintenance Trim</h4>
-                            <p>Keep your style fresh and healthy.</p>
-                            <span class="price">$95+</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="service-note mt-3">Each haircut includes a personalized consultation and professional finish.</p>
-            </div>
-
-            <!-- Treatments -->
-            <div class="service-category mb-5" data-aos="fade-up">
-                <div class="service-category-header">
-                    <h3>Basin Treatments & K.Revive Rituals</h3>
-                    <p>Luxury in-salon treatments focused on hair health, hydration, and repair.</p>
-                </div>
-                <div class="row g-4 mt-3">
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Deep Conditioning & Repair</h4>
-                            <p>Intensive treatment for damaged hair.</p>
-                            <span class="price">$85+</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>K.Revive Therapy</h4>
-                            <p>Professional hair restoration treatment.</p>
-                            <span class="price">$120+</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Scalp & Moisture</h4>
-                            <p>Restore balance and hydration.</p>
-                            <span class="price">$75+</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="service-note mt-3">Ideal for color maintenance or hair recovery.</p>
-            </div>
-
-            <!-- Color Services -->
-            <div class="service-category mb-5" data-aos="fade-up">
-                <div class="service-category-header">
-                    <h3>Foil & Balayage Packages</h3>
-                    <p>Custom blonding and dimensional color services tailored to your hair goals.</p>
-                </div>
-                <div class="row g-4 mt-3">
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Full Head Foils</h4>
-                            <p>Complete dimensional color transformation.</p>
-                            <span class="price">$280+</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Partial Foils</h4>
-                            <p>Framing and brightening highlights.</p>
-                            <span class="price">$220+</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="service-card">
-                            <h4>Balayage</h4>
-                            <p>Natural, sun-kissed dimension.</p>
-                            <span class="price">$250+</span>
-                        </div>
-                    </div>
-                </div>
-                <p class="service-note mt-3">All foil and balayage services include toning and finishing.</p>
-            </div>
-
-            <!-- Additional Services -->
-            <div class="row">
-                <div class="col-lg-6" data-aos="fade-up">
-                    <div class="service-category h-100">
-                        <h4>Color Services</h4>
-                        <ul class="service-list">
-                            <li>
-                                <span class="service-name">Root Retouch</span>
-                                <span class="service-price">$120+</span>
-                            </li>
-                            <li>
-                                <span class="service-name">All-Over Color</span>
-                                <span class="service-price">$150+</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Toner & Gloss</span>
-                                <span class="service-price">$65+</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Color Correction</span>
-                                <span class="service-price">Consultation</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="100">
-                    <div class="service-category h-100">
-                        <h4>Blow Waves & Styling</h4>
-                        <ul class="service-list">
-                            <li>
-                                <span class="service-name">Classic Blow Wave</span>
-                                <span class="service-price">$65+</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Styled Finish</span>
-                                <span class="service-price">$85+</span>
-                            </li>
-                            <li>
-                                <span class="service-name">Special Occasion</span>
-                                <span class="service-price">$120+</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Consultation -->
-            <div class="service-consultation mt-5" data-aos="fade-up">
-                <h4>Complimentary Consultation</h4>
-                <p>A no-obligation consultation to discuss your hair goals, color history, and maintenance plan before booking. Recommended for first-time clients, transformations, and color corrections.</p>
-                <a href="#booking" class="btn btn-outline-dark mt-3">Book Consultation</a>
-            </div>
-
-            <!-- Add-Ons -->
-            <div class="service-addons mt-5" data-aos="fade-up">
-                <h5>Add-Ons <small>(with color services)</small></h5>
-                <div class="addon-tags">
-                    <span class="addon-tag">Bond Builders</span>
-                    <span class="addon-tag">Toners & Glosses</span>
-                    <span class="addon-tag">Basin Treatments</span>
-                    <span class="addon-tag">Extra Length/Thickness</span>
-                </div>
-            </div>
+    <section id="services" class="services-section section-pad">
+      <div class="section-heading"><div><span class="eyebrow">01 / SIGNATURE SERVICES</span><h2>A little menu<br>of <em>possibilities.</em></h2></div><p>Luxury hair experiences designed around your unique beauty. Every service begins with a conversation, and ends with hair that feels entirely your own.</p></div>
+      <div class="services-layout">
+        <div class="service-visual"><img class="service-preview" src="balagaye-highlight.webp" alt="Dimensional blonde balayage work by Madison Jaide" width="1000" height="1200" loading="lazy"><div class="visual-caption"><span>01 — THE ART OF COLOUR</span><span>CRAIGIEBURN, VIC</span></div><div class="visual-stamp">Made<br>for you<span>✳</span></div></div>
+        <div class="service-menu-wrap">
+          <div class="service-tabs" role="tablist" aria-label="Service categories">
+            <button class="service-tab is-active" role="tab" aria-selected="true" data-tab="haircuts">Haircuts</button><button class="service-tab" role="tab" aria-selected="false" data-tab="rituals">Basin & K.Revive</button><button class="service-tab" role="tab" aria-selected="false" data-tab="foils">Foils & Balayage</button><button class="service-tab" role="tab" aria-selected="false" data-tab="colour">Colour</button><button class="service-tab" role="tab" aria-selected="false" data-tab="styling">Styling</button>
+          </div>
+          <div class="service-panel is-active" id="panel-haircuts" role="tabpanel">
+            <div class="service-row"><div class="service-row-main"><div class="service-title"><h3>Signature Cut & Finish</h3><span class="popular-tag">MOST LOVED</span></div><span class="leader"></span><span class="service-price">$180+</span></div><p>A complete restyle with personalized attention to detail.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Restyle / Transformation</h3><span class="leader"></span><span class="service-price">$220+</span></div><p>Dramatic change with expert consultation.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Maintenance Trim</h3><span class="leader"></span><span class="service-price">$95+</span></div><p>Keep your style fresh and healthy.</p></div>
+            <p class="service-footnote">Precision cutting designed around your lifestyle, hair texture, and desired finish. Each haircut includes a personalized consultation and professional finish.</p>
+          </div>
+          <div class="service-panel" id="panel-rituals" role="tabpanel" hidden>
+            <div class="service-row"><div class="service-row-main"><h3>Deep Conditioning & Repair</h3><span class="leader"></span><span class="service-price">$85+</span></div><p>Intensive treatment for hair in need of a little extra love.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>K.Revive Therapy</h3><span class="leader"></span><span class="service-price">$120+</span></div><p>Professional hair restoration treatment.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Scalp & Moisture</h3><span class="leader"></span><span class="service-price">$75+</span></div><p>Restore balance and hydration from root to end.</p></div>
+            <p class="service-footnote">Luxury in-salon treatments focused on hair health, hydration, and repair. Ideal for color maintenance or hair recovery.</p>
+          </div>
+          <div class="service-panel" id="panel-foils" role="tabpanel" hidden>
+            <div class="service-row"><div class="service-row-main"><h3>Full Head Foils</h3><span class="leader"></span><span class="service-price">$280+</span></div><p>Complete dimensional color transformation.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Partial Foils</h3><span class="leader"></span><span class="service-price">$220+</span></div><p>Framing and brightening highlights.</p></div>
+            <div class="service-row"><div class="service-row-main"><div class="service-title"><h3>Balayage</h3><span class="popular-tag">MOST LOVED</span></div><span class="leader"></span><span class="service-price">$250+</span></div><p>Natural, sun-kissed dimension.</p></div>
+            <p class="service-footnote">Custom blonding and dimensional color services tailored to your hair goals. All foil and balayage services include toning and finishing.</p>
+          </div>
+          <div class="service-panel" id="panel-colour" role="tabpanel" hidden>
+            <div class="service-row"><div class="service-row-main"><h3>Root Retouch</h3><span class="leader"></span><span class="service-price">$120+</span></div><p>Seamless coverage and a refreshed, balanced tone.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>All-Over Color</h3><span class="leader"></span><span class="service-price">$150+</span></div><p>One beautifully considered shade from root to ends.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Toner & Gloss</h3><span class="leader"></span><span class="service-price">$65+</span></div><p>Refresh your tone and bring back luminous shine.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Color Correction</h3><span class="leader"></span><span class="service-price">Consultation</span></div><p>A tailored plan for a thoughtful, healthy colour journey.</p></div>
+          </div>
+          <div class="service-panel" id="panel-styling" role="tabpanel" hidden>
+            <div class="service-row"><div class="service-row-main"><h3>Classic Blow Wave</h3><span class="leader"></span><span class="service-price">$65+</span></div><p>A soft, polished finish with lasting movement.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Styled Finish</h3><span class="leader"></span><span class="service-price">$85+</span></div><p>Effortlessly elevated hair for wherever the day takes you.</p></div>
+            <div class="service-row"><div class="service-row-main"><h3>Special Occasion</h3><span class="leader"></span><span class="service-price">$120+</span></div><p>Considered styling for your most memorable moments.</p></div>
+          </div>
         </div>
+      </div>
+      <div class="consult-card"><div class="consult-mark">✳</div><div><span class="eyebrow">A GOOD PLACE TO BEGIN</span><h3>Complimentary Consultation</h3><p>A no-obligation consultation to discuss your hair goals, color history, and maintenance plan before booking. Recommended for first-time clients, transformations, and color corrections.</p></div><a class="button button-dark magnetic" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book a consultation <span>↗</span></a></div>
+      <div class="addons"><span class="eyebrow">MAKE IT YOURS · ADD-ONS WITH COLOUR SERVICES</span><div class="addon-tags"><span>Bond Builders</span><span>Toners & Glosses</span><span>Basin Treatments</span><span>Extra Length / Thickness</span></div></div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-5 bg-light">
-        <div class="container">
-            <div class="section-header text-center mb-5">
-                <h2>Recent Work</h2>
-                <p class="text-muted">Explore our latest transformations</p>
-            </div>
-            <div class="row g-3">
-                <!-- Portfolio Item 1 -->
-                <div class="col-md-4 portfolio-item" data-category="color">
-                    <div class="portfolio-card">
-                        <div class="portfolio-img">
-                            <img src="balagaye-highlight.jpg" 
-                                 alt="Balayage Highlights" 
-                                 class="img-fluid">
-                            <div class="portfolio-overlay">
-                                <div class="portfolio-info">
-                                    <h5>Balayage Highlights</h5>
-                                    <span>Color</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Portfolio Item 2 -->
-                <div class="col-md-4 portfolio-item" data-category="cut">
-                    <div class="portfolio-card">
-                        <div class="portfolio-img">
-                            <img src="layered-cut.jpg" 
-                                 alt="Layered Cut" 
-                                 class="img-fluid">
-                            <div class="portfolio-overlay">
-                                <div class="portfolio-info">
-                                    <h5>Layered Cut</h5>
-                                    <span>Cut</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Portfolio Item 3 -->
-                <div class="col-md-4 portfolio-item" data-category="color">
-                    <div class="portfolio-card">
-                        <div class="portfolio-img">
-                            <img src="color-correction.jpg" 
-                                 alt="Color Correction" 
-                                 class="img-fluid">
-                            <div class="portfolio-overlay">
-                                <div class="portfolio-info">
-                                    <h5>Color Correction</h5>
-                                    <span>Color</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Portfolio Item 4 -->
-                <div class="col-md-4 portfolio-item" data-category="color">
-                    <div class="portfolio-card">
-                        <div class="portfolio-img">
-                            <img src="https://plus.unsplash.com/premium_photo-1661587367973-dfa3876e92f8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGJsb25kZSUyMHRyYW5zZm9ybWF0aW9ufGVufDB8fDB8fHww" 
-                                 alt="Blonde Transformation" 
-                                 class="img-fluid">
-                            <div class="portfolio-overlay">
-                                <div class="portfolio-info">
-                                    <h5>Blonde Transformation</h5>
-                                    <span>Color</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Portfolio Item 5 -->
-                <div class="col-md-4 portfolio-item" data-category="styling">
-                    <div class="portfolio-card">
-                        <div class="portfolio-img">
-                            <img src="https://images.unsplash.com/photo-1760220006440-4b98ad942c53?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8YnJpZGFsJTIwc3R5bGUlMjBoYWlyfGVufDB8fDB8fHww" 
-                                 alt="Bridal Styling" 
-                                 class="img-fluid">
-                            <div class="portfolio-overlay">
-                                <div class="portfolio-info">
-                                    <h5>Bridal Styling</h5>
-                                    <span>Styling</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Portfolio Item 6 -->
-                <div class="col-md-4 portfolio-item" data-category="cut">
-                    <div class="portfolio-card">
-                        <div class="portfolio-img">
-                            <img src="https://images.unsplash.com/photo-1654097800183-574ba7368f74?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWVuJTIwY3V0fGVufDB8fDB8fHww" 
-                                 alt="Men's Cut" 
-                                 class="img-fluid">
-                            <div class="portfolio-overlay">
-                                <div class="portfolio-info">
-                                    <h5>Men's Cut</h5>
-                                    <span>Cut</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section id="portfolio" class="portfolio-section section-pad">
+      <div class="section-heading portfolio-heading"><div><span class="eyebrow">02 / RECENT WORK</span><h2>Hair, with a point<br>of <em>view.</em></h2></div><p>Explore our latest transformations—a collection of colour stories and considered shapes, created one client at a time.</p></div>
+      <div class="filter-bar" role="group" aria-label="Filter portfolio"><button class="filter-button active" data-filter="all">All work <span>06</span></button><button class="filter-button" data-filter="color">Colour</button><button class="filter-button" data-filter="cut">Cut</button><button class="filter-button" data-filter="styling">Styling</button></div>
+      <div class="portfolio-grid">
+        <button class="portfolio-card card-tall" data-category="color" data-title="Balayage Highlights" data-image="balagaye-highlight.webp" aria-label="View Balayage Highlights"><img src="balagaye-highlight.webp" alt="Dimensional balayage highlights" width="900" height="1200" loading="lazy"><span class="card-index">01 / COLOUR</span><span class="portfolio-caption"><span>Colour story</span><b>Balayage Highlights</b><i>↗</i></span></button>
+        <button class="portfolio-card card-wide" data-category="cut" data-title="Layered Cut" data-image="layered-cut.webp" aria-label="View Layered Cut"><img src="layered-cut.webp" alt="Soft, flowing layered haircut" width="1000" height="750" loading="lazy"><span class="card-index">02 / CUT</span><span class="portfolio-caption"><span>Shape & movement</span><b>Layered Cut</b><i>↗</i></span></button>
+        <button class="portfolio-card" data-category="color" data-title="Color Correction" data-image="color-correction.webp" aria-label="View Color Correction"><img src="color-correction.webp" alt="Colour correction transformation" width="900" height="1100" loading="lazy"><span class="card-index">03 / COLOUR</span><span class="portfolio-caption"><span>Colour story</span><b>Color Correction</b><i>↗</i></span></button>
+        <button class="portfolio-card card-tall" data-category="color" data-title="Blonde Transformation" data-image="https://plus.unsplash.com/premium_photo-1661587367973-dfa3876e92f8?w=1000&auto=format&fit=crop&q=85" aria-label="View Blonde Transformation"><img src="https://plus.unsplash.com/premium_photo-1661587367973-dfa3876e92f8?w=1000&auto=format&fit=crop&q=85" alt="Blonde transformation with bright, dimensional colour" width="900" height="1200" loading="lazy"><span class="card-index">04 / COLOUR</span><span class="portfolio-caption"><span>Colour story</span><b>Blonde Transformation</b><i>↗</i></span></button>
+        <button class="portfolio-card" data-category="styling" data-title="Bridal Styling" data-image="https://images.unsplash.com/photo-1760220006440-4b98ad942c53?w=1000&auto=format&fit=crop&q=85" aria-label="View Bridal Styling"><img src="https://images.unsplash.com/photo-1760220006440-4b98ad942c53?w=1000&auto=format&fit=crop&q=85" alt="Romantic bridal hair styling" width="900" height="900" loading="lazy"><span class="card-index">05 / STYLING</span><span class="portfolio-caption"><span>For the occasion</span><b>Bridal Styling</b><i>↗</i></span></button>
+        <button class="portfolio-card card-wide" data-category="cut" data-title="Men's Cut" data-image="https://images.unsplash.com/photo-1654097800183-574ba7368f74?w=1000&auto=format&fit=crop&q=85" aria-label="View Men's Cut"><img src="https://images.unsplash.com/photo-1654097800183-574ba7368f74?w=1000&auto=format&fit=crop&q=85" alt="Modern precision men's haircut" width="1000" height="750" loading="lazy"><span class="card-index">06 / CUT</span><span class="portfolio-caption"><span>Shape & movement</span><b>Men's Cut</b><i>↗</i></span></button>
+      </div>
+      <div class="before-after-block"><div class="ba-copy"><span class="eyebrow">THE TRANSFORMATION</span><h3>Colour is a <em>journey.</em></h3><p>Every transformation starts with healthy hair and an honest conversation. Before images below are placeholders—replace with client-approved original photos.</p></div><div class="ba-grid">
+        <div class="ba-slider" data-before-after><div class="ba-photo ba-before"><span>BEFORE PHOTO PLACEHOLDER</span><small>Replace with real before image</small></div><img class="ba-after" src="color-correction.webp" alt="After: color correction by Madison Jaide" width="900" height="945" loading="lazy"><div class="ba-label ba-label-before">BEFORE</div><div class="ba-label ba-label-after">AFTER</div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after color correction"><span class="ba-divider"></span></div>
+        <div class="ba-slider" data-before-after><div class="ba-photo ba-before"><span>BEFORE PHOTO PLACEHOLDER</span><small>Replace with real before image</small></div><img class="ba-after" src="https://plus.unsplash.com/premium_photo-1661587367973-dfa3876e92f8?w=1000&auto=format&fit=crop&q=85" alt="After: blonde transformation by Madison Jaide" width="900" height="945" loading="lazy"><div class="ba-label ba-label-before">BEFORE</div><div class="ba-label ba-label-after">AFTER</div><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after blonde transformation"><span class="ba-divider"></span></div>
+      </div></div>
+      <a class="instagram-strip" href="https://www.instagram.com/madisonjaidehair/" target="_blank" rel="noopener noreferrer"><div class="insta-intro"><span class="eyebrow">A LITTLE MORE INSPIRATION</span><strong>Follow <em>@madisonjaidehair</em> <span>↗</span></strong></div><div class="insta-images"><img src="balagaye-highlight.webp" alt="Balayage inspiration" width="300" height="300" loading="lazy"><img src="layered-cut.webp" alt="Haircut inspiration" width="300" height="300" loading="lazy"><img src="color-correction.webp" alt="Color inspiration" width="300" height="300" loading="lazy"><img src="profile.webp" alt="Madison Jaide" width="300" height="300" loading="lazy"></div></a>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-5">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6" data-aos="fade-right">
-                    <img src="profile.jpg" alt="Madison Jaide" class="img-fluid rounded">
-                </div>
-                <div class="col-lg-6 ps-lg-5 mt-5 mt-lg-0" data-aos="fade-left">
-                    <h2>Meet Madison</h2>
-                    <p class="lead">With over a decade of experience in luxury salons across the world, I bring a refined eye for detail and a passion for creating beautiful, wearable hair.</p>
-                    <p>My approach combines technical precision with artistic vision, ensuring each client leaves feeling confident and transformed. I believe in continuous education and stay at the forefront of hair trends and techniques.</p>
-                    <a href="#booking" class="btn btn-outline-dark mt-3">Book a Consultation</a>
-                </div>
-            </div>
-        </div>
+    <section id="about" class="about-section section-pad"><div class="about-layout"><div class="portrait-wrap"><div class="portrait-frame"><img src="profile.webp" alt="Madison Jaide, Melbourne hair stylist and colour specialist" width="900" height="1200" loading="lazy"></div><span class="portrait-outline"></span><span class="portrait-caption">MADISON JAIDE · FOUNDER & STYLIST</span><div class="portrait-number">M<span>J</span></div></div><div class="about-copy"><span class="eyebrow">03 / MEET MADISON</span><h2>A little heart.<br>A lot of <em>hair.</em></h2><p class="about-lead">With over a decade of experience in luxury salons across the world, I bring a refined eye for detail and a passion for creating beautiful, wearable hair.</p><blockquote>“My favourite part is seeing someone realise just how <em>good</em> they can feel.”</blockquote><p>My approach combines technical precision with artistic vision, ensuring each client leaves feeling confident and transformed. I believe in continuous education and stay at the forefront of hair trends and techniques.</p><div class="stats"><div><strong>10<span>+</span></strong><small>YEARS EXPERIENCE</small></div><div><strong>01</strong><small>CLIENT, ALWAYS</small></div><div><strong>∞</strong><small>ALWAYS LEARNING</small></div></div><svg class="signature" viewBox="0 0 260 80" role="img" aria-label="Madison signature"><path d="M12 59c18-27 23-48 28-43 5 6-21 52-13 48 6-3 21-35 24-31 3 3-11 30-4 29 6-2 18-28 23-26 6 3-6 29 1 27 6-2 12-19 19-19 7 0-1 15 6 15 8 0 15-15 20-14 5 1-3 12 3 13 9 2 15-12 22-13 8-1 2 13 10 13 7 0 12-17 18-17 6 0 0 14 7 14 6 0 10-8 18-10 7-2 11 1 19-3"/></svg><a class="text-link dark-link" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book a consultation <span>↗</span></a></div></div></section>
+
+    <section class="experience-section section-pad"><div class="section-heading"><div><span class="eyebrow">A GOOD HAIR DAY, FROM START TO FINISH</span><h2>Your experience,<br><em>considered.</em></h2></div><p>Luxury is in the details. Here's how we make your time in the chair feel like yours.</p></div><div class="steps"><div class="step-line"><span></span></div><article class="step"><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v7m0 20v7M7 24h7m20 0h7M12 12l5 5m14 14 5 5m0-24-5 5m-14 14-5 5"/><circle cx="24" cy="24" r="9"/></svg></div><span>01 / LISTEN</span><h3>Consultation</h3><p>We begin with your story—your hair, your goals, and what makes you feel like you.</p></article><article class="step"><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 37 34 11m-4 0h4v4M11 14l23 23m-23 0v-4m23 4h-4"/><circle cx="24" cy="24" r="18"/></svg></div><span>02 / CREATE</span><h3>The artistry</h3><p>Thoughtful technique and a little creativity, working in harmony with your natural beauty.</p></article><article class="step"><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 31c3 7 8 10 10 10s7-3 10-10M15 24c0-10 4-16 9-16s9 6 9 16c0 5-4 9-9 9s-9-4-9-9Z"/><path d="M24 2v4m18 18h-4M10 24H6m31-13-3 3M14 14l-3-3"/></svg></div><span>03 / TAKE HOME</span><h3>Finish & care</h3><p>Leave with a beautiful finish—and the knowledge to keep your hair feeling its best.</p></article></div></section>
+
+    <section id="testimonials" class="testimonials-section section-pad"><div class="testimonial-head"><span class="eyebrow">04 / CLIENT LOVE</span><span class="rating-badge"><span>★★★★★</span> Rated 5.0 on Google <small>PLACEHOLDER — UPDATE WITH VERIFIED RATING</small></span></div><p class="testimonial-intro">What our clients say about their experience</p><div class="testimonial-stage" aria-live="polite"><span class="quote-mark">“</span><div class="testimonial-slide is-current"><div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Madison is a true artist! She transformed my damaged hair into the healthiest it's ever been. Worth every penny.</blockquote><p>— Sarah M.</p></div><div class="testimonial-slide"><div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>The best color I've ever had. Madison's attention to detail is unmatched. I get compliments daily!</blockquote><p>— Jessica T.</p></div><div class="testimonial-slide"><div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Not just a stylist, but a true professional. The entire experience from start to finish was exceptional.</blockquote><p>— Michaela R.</p></div></div><div class="testimonial-controls"><button class="slider-arrow prev-testimonial" aria-label="Previous review">←</button><div class="slider-progress"><span></span></div><span class="slider-count"><b>01</b> / 03</span><button class="slider-arrow next-testimonial" aria-label="Next review">→</button></div></section>
+
+    <section id="booking" class="booking-section section-pad"><div class="booking-top"><div><span class="eyebrow">05 / YOUR NEXT GOOD HAIR DAY</span><h2>Book your<br><em>appointment.</em></h2></div><p>Experience the Madison Jaide difference with our seamless online booking.<br>Choose the way that works best.</p></div><div class="booking-cards"><article class="booking-card"><span class="booking-icon">↗</span><span class="eyebrow">THE EASY WAY</span><h3>Quick book</h3><p>Book your appointment directly through our secure booking system.</p><a class="button button-dark magnetic" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book online <span>↗</span></a></article><article class="booking-card"><span class="booking-icon">✳</span><span class="eyebrow">A HUMAN HELLO</span><h3>Prefer to call?</h3><p>Speak with our team directly to talk through your appointment.</p><a class="booking-contact" href="tel:+1234567890">(123) 456-7890 <span>↗</span></a><small class="placeholder-note">Phone number placeholder — update before launch</small></article><article class="booking-card hours-card"><span class="booking-icon">◷</span><span class="eyebrow">TIME FOR YOU</span><h3>Business hours</h3><div class="open-status"><i></i><b>Checking hours…</b><small id="melbourne-time"></small></div><ul class="hours-list"><li><span>Monday – Friday</span><b>9:00 am – 7:00 pm</b></li><li><span>Saturday</span><b>9:00 am – 5:00 pm</b></li><li><span>Sunday</span><b>Closed</b></li></ul></article></div>
+      <div class="booking-embed"><div class="embed-heading"><div><span class="eyebrow">SECURE ONLINE BOOKING</span><h3>Find your moment.</h3></div><span class="embed-mark">MJ</span></div><div class="embed-frame"><div class="embed-skeleton" aria-hidden="true"><span></span><span></span><span></span><i>Loading booking calendar…</i></div><iframe title="Madison Jaide Hair online booking calendar" src="https://bookings.gettimely.com/madisonjaide/embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="embed-fallback">Having trouble with the booking widget? <a href="https://bookings.gettimely.com/madisonjaide" target="_blank" rel="noopener noreferrer">Book directly here <span>↗</span></a></p></div>
     </section>
+  </main>
 
-    <!-- Testimonials -->
-    <section id="testimonials" class="py-5 bg-light">
-        <div class="container">
-            <div class="section-header text-center mb-5">
-                <h2>Client Love</h2>
-                <p class="text-muted">What our clients say about their experience</p>
-            </div>
-            <div class="row">
-                <div class="col-md-4 mb-4" data-aos="fade-up">
-                    <div class="testimonial-card">
-                        <div class="stars">★★★★★</div>
-                        <p>"Madison is a true artist! She transformed my damaged hair into the healthiest it's ever been. Worth every penny."</p>
-                        <div class="client">- Sarah M.</div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="testimonial-card">
-                        <div class="stars">★★★★★</div>
-                        <p>"The best color I've ever had. Madison's attention to detail is unmatched. I get compliments daily!"</p>
-                        <div class="client">- Jessica T.</div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="testimonial-card">
-                        <div class="stars">★★★★★</div>
-                        <p>"Not just a stylist, but a true professional. The entire experience from start to finish was exceptional."</p>
-                        <div class="client">- Michaela R.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Booking Section -->
-    <section id="booking" class="py-5">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <div class="row align-items-center">
-                        <!-- Booking Options -->
-                        <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
-                            <h2 class="mb-4">Book Your Appointment</h2>
-                            <p class="lead mb-4">Experience the Madison Jaide difference with our seamless online booking.</p>
-                            
-                            <div class="booking-option mb-4">
-                                <h4 class="h5">Quick Book</h4>
-                                <p>Book your appointment directly through our secure booking system.</p>
-                                <a href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue"
-                                   target="_blank" 
-                                   rel="noopener noreferrer" 
-                                   class="btn btn-primary btn-lg w-100 mb-4">
-                                    Book Now
-                                </a>
-                            </div>
-                            
-                            <div class="booking-details">
-                                <h4 class="h5">Prefer to Call?</h4>
-                                <p class="mb-1">Speak with our team directly</p>
-                                <p class="h4 mb-4"><a href="tel:+1234567890" class="text-dark">(123) 456-7890</a></p>
-                                
-                                <h4 class="h5">Business Hours</h4>
-                                <ul class="list-unstyled">
-                                    <li>Monday - Friday: 9:00 AM - 7:00 PM</li>
-                                    <li>Saturday: 9:00 AM - 5:00 PM</li>
-                                    <li>Sunday: Closed</li>
-                                </ul>
-                            </div>
-                        </div>
-                        
-                        <!-- Embedded Booking Widget -->
-                        <div class="col-lg-6" data-aos="fade-left">
-                            <div class="booking-widget p-4 bg-light rounded">
-                                <h3 class="h4 mb-4">Online Booking</h3>
-                                <div class="ratio ratio-16x9">
-                                    <!-- Replace this iframe with your actual Timely booking widget embed code -->
-                                    <iframe 
-                                        src="https://bookings.gettimely.com/madisonjaide/embed" 
-                                        frameborder="0" 
-                                        allowfullscreen
-                                        loading="lazy">
-                                    </iframe>
-                                </div>
-                                <p class="small text-muted mt-3">Having trouble with the widget? <a href="https://bookings.gettimely.com/madisonjaide" target="_blank" rel="noopener noreferrer">Book directly here</a>.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-5">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4 mb-lg-0">
-                    <h4>Madison Jaide Hair</h4>
-                    <p>Luxury hair design and color services for the modern, style-conscious individual.</p>
-                    <div class="social-links">
-                        <a href="https://www.instagram.com/madisonjaidehair/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@mads.jperry" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
-                        <a href="#"><i class="fab fa-pinterest"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-4 mb-4 mb-lg-0">
-                    <h5>Quick Links</h5>
-                    <ul class="footer-links">
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#portfolio">Portfolio</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#testimonials">Testimonials</a></li>
-                        <li><a href="#booking">Book Now</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4">
-                    <h5>Contact</h5>
-                    <p>
-                        Sparkford Road<br>
-                        Craigieburn, Melbourne<br>
-                        VIC 3064, Australia<br>
-                        <a href="mailto:hello@madisonjaide.com" class="text-white">hello@madisonjaide.com</a>
-                    </p>
-                </div>
-            </div>
-            <hr class="my-4">
-            <div class="text-center">
-                <p class="mb-0">&copy; 2026 Madison Jaide Hair. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Back to Top Button -->
-    <a href="#" class="back-to-top" id="backToTop">
-        <i class="fas fa-arrow-up"></i>
-    </a>
-
-    <!-- Scripts -->
-    <script>
-        // Load scripts with proper attributes
-        function loadScript(src, attrs = {}) {
-            return new Promise((resolve, reject) => {
-                const script = document.createElement('script');
-                script.src = src;
-                script.async = true;
-                
-                // Set additional attributes
-                Object.entries(attrs).forEach(([key, value]) => {
-                    script.setAttribute(key, value);
-                });
-                
-                script.onload = resolve;
-                script.onerror = reject;
-                document.body.appendChild(script);
-            });
-        }
-
-        // Load non-critical scripts after page load
-        window.addEventListener('load', function() {
-            // Load Font Awesome
-            loadScript('https://kit.fontawesome.com/your-code.js', { crossorigin: 'anonymous' });
-            
-            // Load AOS after other content is loaded
-            loadScript('https://unpkg.com/aos@2.3.1/dist/aos.js').then(() => {
-                if (typeof AOS !== 'undefined') {
-                    AOS.init({
-                        duration: 800,
-                        once: true
-                    });
-                }
-            });
-            
-            // Hide preloader
-            const preloader = document.querySelector('.preloader');
-            if (preloader) {
-                preloader.style.opacity = '0';
-                preloader.style.visibility = 'hidden';
-                setTimeout(() => {
-                    preloader.style.display = 'none';
-                }, 500);
-            }
-        });
-    </script>
-    
-    <!-- Load main script with defer -->
-    <script src="main.js" defer></script>
+  <footer class="site-footer"><div class="footer-top"><div class="footer-brand"><a class="footer-logo" href="#top">Madison Jaide</a><span>HAIR · MELBOURNE</span><p>Luxury hair design and color services for the modern, style-conscious individual.</p><div class="footer-socials"><a href="https://www.instagram.com/madisonjaidehair/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a><a href="https://www.tiktok.com/@mads.jperry" target="_blank" rel="noopener noreferrer" aria-label="TikTok">tk</a></div></div><div class="footer-column"><span class="eyebrow">TAKE A LOOK</span><a href="#services">Services</a><a href="#portfolio">Recent work</a><a href="#about">Meet Madison</a><a href="#testimonials">Client love</a><a href="#booking">Book an appointment</a></div><div class="footer-column footer-contact"><span class="eyebrow">COME SAY HELLO</span><p>Sparkford Road<br>Craigieburn, Melbourne<br>VIC 3064, Australia</p><a href="mailto:hello@madisonjaide.com">hello@madisonjaide.com</a><span class="footer-small">By appointment · Melbourne, AU</span></div></div><div class="footer-wordmark" aria-hidden="true">Madison Jaide</div><div class="footer-bottom"><span>© 2026 Madison Jaide Hair. All rights reserved.</span><span>Made with intention <i>✳</i></span><a href="#top" class="back-to-top" aria-label="Back to top"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M24 32V16m-7 7 7-7 7 7"/></svg></a></div></footer>
+  <a class="floating-book button button-gold magnetic" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book now <span>↗</span></a>
+  <div class="mobile-book-bar"><a class="button button-gold" href="https://bookings.gettimely.com/madisonjaidehair/book?uri=https%3A%2F%2Fbook.gettimely.com%2FBooking%2FLocation%2F296885%3Fmobile%3DTrue%26params%3D%25253fclient-login%25253dtrue" target="_blank" rel="noopener noreferrer">Book your appointment <span>↗</span></a></div>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer" aria-hidden="true"><button class="lightbox-close" aria-label="Close image viewer">×</button><button class="lightbox-prev" aria-label="Previous image">←</button><figure><img src="" alt="Selected portfolio image" width="1000" height="1000"><figcaption></figcaption></figure><button class="lightbox-next" aria-label="Next image">→</button><span class="lightbox-counter"></span></div>
 </body>
 </html>
