@@ -66,6 +66,7 @@
   const menuButton = $('.menu-toggle');
   const menu = $('.nav-menu');
   const mobileBook = $('.mobile-book-bar');
+  const hero = $('.hero');
   let menuOpen = false;
   function setMenu(open) {
     menuOpen = open;
@@ -94,7 +95,7 @@
     nav?.classList.toggle('scrolled', y > 40);
     if (!menuOpen && y > 170 && y > previousY + 3) nav?.classList.add('nav-hidden');
     else if (y < previousY - 3 || y < 70) nav?.classList.remove('nav-hidden');
-    mobileBook?.classList.toggle('is-visible', y > innerHeight * 0.7);
+    mobileBook?.classList.toggle('is-visible', innerWidth <= 900 && y > (hero?.offsetHeight ?? innerHeight));
     const activeSection = $$('main section[id]').filter(section => section.getBoundingClientRect().top <= 170).at(-1);
     $$('.nav-links a').forEach(link => link.classList.toggle('active', !!activeSection && link.getAttribute('href') === `#${activeSection.id}`));
     previousY = y;
