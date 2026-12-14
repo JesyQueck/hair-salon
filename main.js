@@ -78,6 +78,11 @@
     if (lenis) open ? lenis.stop() : lenis.start();
   }
   menuButton?.addEventListener('click', () => setMenu(!menuOpen));
+  $('.brand')?.addEventListener('click', event => {
+    event.preventDefault();
+    if (menuOpen) setMenu(false);
+    scrollToTarget($('#top'));
+  });
   $$('.nav-links a').forEach(link => link.addEventListener('click', event => {
     const target = $(link.getAttribute('href'));
     setMenu(false);
