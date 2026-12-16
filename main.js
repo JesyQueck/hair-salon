@@ -4,6 +4,15 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Restore the original wordmark loading animation without blocking first paint indefinitely.
+  const preloadName = $('.preload-name');
+  if (preloadName && !reduceMotion) preloadName.innerHTML = [...preloadName.textContent].map((letter, index) => `<span style="--i:${index}">${letter === ' ' ? '&nbsp;' : letter}</span>`).join('');
+  const dismissPreloader = () => $('.preloader')?.classList.add('is-done');
+  if (!reduceMotion) {
+    window.addEventListener('load', () => setTimeout(dismissPreloader, 900), { once: true });
+    setTimeout(dismissPreloader, 2400);
+  } else dismissPreloader();
+
   // Edit service pricing, reviews, or portfolio items here without changing layout.
   const SITE_CONTENT = {
     prices: {
