@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=18">
+  <link rel="stylesheet" href="./style.css?v=19">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org","@type":"HairSalon","name":"Madison Jaide Hair",
@@ -45,6 +45,20 @@
   <div class="preloader" aria-hidden="true">
     <div class="preloader-inner"><span class="preload-name">Madison Jaide</span><span class="preload-rule"></span><span class="preload-caption">HAIR · MELBOURNE</span></div>
   </div>
+  <script>
+    (() => {
+      const loader = document.querySelector('.preloader');
+      const name = document.querySelector('.preload-name');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (name && !reduceMotion) name.innerHTML = [...name.textContent].map((letter, i) => `<span style="--i:${i}">${letter === ' ' ? '&nbsp;' : letter}</span>`).join('');
+      const dismiss = () => loader?.classList.add('is-done');
+      if (reduceMotion) dismiss();
+      else {
+        window.addEventListener('load', () => setTimeout(dismiss, 900), { once: true });
+        setTimeout(dismiss, 2600);
+      }
+    })();
+  </script>
 
   <nav class="navbar" aria-label="Main navigation">
     <div class="nav-inner">
